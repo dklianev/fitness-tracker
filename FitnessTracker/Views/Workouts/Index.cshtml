@@ -1,0 +1,51 @@
+@model WorkoutsIndexViewModel
+@{
+    ViewData["Title"] = "Тренировки";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Дневник</p>
+        <h1>Тренировки</h1>
+    </div>
+    <a class="btn btn-success" asp-action="Create">Нова тренировка</a>
+</div>
+
+<div class="content-card">
+    @if (Model.Workouts.Count == 0)
+    {
+        <p class="text-muted mb-0">Все още няма записани тренировки.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Продължителност</th>
+                        <th>Упражнения</th>
+                        <th>Калории</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var workout in Model.Workouts)
+                {
+                    <tr>
+                        <td>@workout.Date.ToString("dd.MM.yyyy")</td>
+                        <td>@workout.DurationMinutes мин</td>
+                        <td>@workout.ExercisesSummary</td>
+                        <td>@workout.TotalCalories.ToString("0")</td>
+                        <td class="text-end table-actions">
+                            <a asp-action="Details" asp-route-id="@workout.Id">Детайли</a>
+                            <a asp-action="Edit" asp-route-id="@workout.Id">Редакция</a>
+                            <a asp-action="Delete" asp-route-id="@workout.Id">Изтриване</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

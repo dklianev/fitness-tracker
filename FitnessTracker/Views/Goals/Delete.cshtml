@@ -1,0 +1,14 @@
+@model GoalListItemViewModel
+@{
+    ViewData["Title"] = "Изтриване на цел";
+}
+
+<div class="content-card">
+    <h1>Изтриване на цел</h1>
+    <p>Сигурни ли сте, че искате да изтриете целта <strong>@Model.GoalType.GetDisplayName()</strong>?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <button class="btn btn-danger" type="submit">Изтрий</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Отказ</a>
+    </form>
+</div>

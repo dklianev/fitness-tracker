@@ -1,0 +1,80 @@
+@using Microsoft.AspNetCore.Identity
+@using FitnessTracker.Models.Entities
+@inject SignInManager<ApplicationUser> SignInManager
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Fitness Tracker</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">Fitness Tracker</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Отвори меню">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Workouts" asp-action="Index">Тренировки</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="WorkoutPlans" asp-action="Index">Планове</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Meals" asp-action="Index">Хранене</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Weight" asp-action="Index">Тегло</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Goals" asp-action="Index">Цели</a></li>
+                        }
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Exercises" asp-action="Index">Упражнения</a></li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Админ</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Статистики</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Exercises" asp-action="Index">Упражнения</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="MuscleGroups" asp-action="Index">Мускулни групи</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Users" asp-action="Index">Потребители</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="app-main">
+        <div class="container">
+            @if (TempData["SuccessMessage"] is string message)
+            {
+                <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                    @message
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Затвори"></button>
+                </div>
+            }
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+            <span>&copy; 2026 - Fitness Tracker</span>
+            <span>ASP.NET Core MVC 8, EF Core, SQL Server LocalDB</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/chart.js/dist/chart.umd.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/charts.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

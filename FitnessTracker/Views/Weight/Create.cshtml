@@ -1,0 +1,11 @@
+@model WeightFormViewModel
+@{
+    ViewData["Title"] = "Нов запис за тегло";
+}
+
+<div class="page-heading"><h1>Нов запис за тегло</h1></div>
+<partial name="_WeightForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

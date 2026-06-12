@@ -1,0 +1,10 @@
+@model int
+@{
+    ViewData["Title"] = $"Грешка {Model}";
+}
+
+<div class="content-card text-center">
+    <h1>@Model</h1>
+    <p class="text-muted">Страницата не е намерена или не може да бъде заредена.</p>
+    <a class="btn btn-success" asp-controller="Home" asp-action="Index">Към началото</a>
+</div>

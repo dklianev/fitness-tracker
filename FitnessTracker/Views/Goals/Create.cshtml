@@ -1,0 +1,11 @@
+@model GoalFormViewModel
+@{
+    ViewData["Title"] = "Нова цел";
+}
+
+<div class="page-heading"><h1>Нова цел</h1></div>
+<partial name="_GoalForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

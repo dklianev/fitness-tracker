@@ -1,0 +1,124 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Дневен преглед</p>
+        <h1>Dashboard</h1>
+    </div>
+    <a class="btn btn-success" asp-controller="Workouts" asp-action="Create">Добави тренировка</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Тренировки днес</span>
+            <strong>@Model.TodaysWorkouts</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Калории приети</span>
+            <strong>@Model.TodaysCaloriesIn</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Калории изгорени</span>
+            <strong>@Model.TodaysCaloriesOut.ToString("0")</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Текущо тегло</span>
+            <strong>@(Model.CurrentWeight?.ToString("0.0") ?? "-") кг</strong>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="content-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2>Изгорени калории тази седмица</h2>
+            </div>
+            <canvas id="weeklyCaloriesChart" height="120"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="content-card">
+            <h2>Тенденция на теглото</h2>
+            <canvas id="weightTrendChart" height="170"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-7">
+        <div class="content-card">
+            <h2>Последни тренировки</h2>
+            @if (Model.RecentWorkouts.Count == 0)
+            {
+                <p class="text-muted">Все още няма записани тренировки.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Време</th>
+                                <th>Калории</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var workout in Model.RecentWorkouts)
+                        {
+                            <tr>
+                                <td>@workout.Date.ToString("dd.MM.yyyy")</td>
+                                <td>@workout.DurationMinutes мин</td>
+                                <td>@workout.Calories.ToString("0")</td>
+                                <td class="text-end"><a asp-controller="Workouts" asp-action="Details" asp-route-id="@workout.Id">Детайли</a></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="content-card">
+            <h2>Хранене днес</h2>
+            @if (Model.TodaysMeals.Count == 0)
+            {
+                <p class="text-muted">Няма добавени хранения за днес.</p>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var meal in Model.TodaysMeals)
+                    {
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <span><strong>@meal.MealType:</strong> @meal.FoodName</span>
+                            <span>@meal.Calories kcal</span>
+                        </li>
+                    }
+                </ul>
+            }
+            <hr />
+            <p class="mb-1"><strong>BMI:</strong> @(Model.Bmi?.ToString("0.0") ?? "-")</p>
+            <p class="text-muted mb-0">@Model.BmiCategory</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.FitnessCharts.loadDashboardCharts('@Url.Action("Charts", "Dashboard")');
+    </script>
+}

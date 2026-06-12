@@ -1,0 +1,31 @@
+@model IReadOnlyList<MuscleGroupListItemViewModel>
+@{
+    ViewData["Title"] = "Мускулни групи";
+}
+
+<div class="page-heading">
+    <div><p class="eyebrow">Админ</p><h1>Мускулни групи</h1></div>
+    <a class="btn btn-success" asp-action="Create">Нова група</a>
+</div>
+
+<div class="content-card">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Име</th><th>Описание</th><th>Упражнения</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var group in Model)
+            {
+                <tr>
+                    <td>@group.Name</td>
+                    <td>@group.Description</td>
+                    <td>@group.ExercisesCount</td>
+                    <td class="text-end table-actions">
+                        <a asp-action="Edit" asp-route-id="@group.Id">Редакция</a>
+                        <a asp-action="Delete" asp-route-id="@group.Id">Изтриване</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

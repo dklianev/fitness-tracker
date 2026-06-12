@@ -1,0 +1,11 @@
+@model MuscleGroupFormViewModel
+@{
+    ViewData["Title"] = "Нова мускулна група";
+}
+
+<div class="page-heading"><h1>Нова мускулна група</h1></div>
+<partial name="_MuscleGroupForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

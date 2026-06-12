@@ -1,0 +1,47 @@
+@model WorkoutDetailsViewModel
+@{
+    ViewData["Title"] = "Детайли за тренировка";
+}
+
+<div class="content-card">
+    <p class="eyebrow">@Model.Date.ToString("dd.MM.yyyy")</p>
+    <h1>Тренировка</h1>
+    <div class="row g-3 my-3">
+        <div class="col-md-4"><div class="stat-card"><span>Време</span><strong>@Model.DurationMinutes мин</strong></div></div>
+        <div class="col-md-4"><div class="stat-card"><span>Калории</span><strong>@Model.TotalCalories.ToString("0")</strong></div></div>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.Notes))
+    {
+        <p>@Model.Notes</p>
+    }
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Упражнение</th>
+                    <th>Серии</th>
+                    <th>Повторения</th>
+                    <th>Тежест</th>
+                    <th>Минути</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var exercise in Model.Exercises)
+            {
+                <tr>
+                    <td>@exercise.ExerciseName</td>
+                    <td>@exercise.Sets</td>
+                    <td>@exercise.Reps</td>
+                    <td>@(exercise.Weight?.ToString("0.##") ?? "-")</td>
+                    <td>@(exercise.DurationMinutes?.ToString() ?? "-")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="mt-3 d-flex gap-2">
+    <a class="btn btn-success" asp-action="Edit" asp-route-id="@Model.Id">Редакция</a>
+    <a class="btn btn-outline-secondary" asp-action="Index">Назад</a>
+</div>

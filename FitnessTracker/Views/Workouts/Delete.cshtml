@@ -1,0 +1,14 @@
+@model WorkoutDetailsViewModel
+@{
+    ViewData["Title"] = "Изтриване на тренировка";
+}
+
+<div class="content-card">
+    <h1>Изтриване на тренировка</h1>
+    <p>Сигурни ли сте, че искате да изтриете тренировката от <strong>@Model.Date.ToString("dd.MM.yyyy")</strong>?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <button class="btn btn-danger" type="submit">Изтрий</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Отказ</a>
+    </form>
+</div>

@@ -1,0 +1,23 @@
+@model ExerciseListItemViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="content-card">
+    <div class="row g-4 align-items-center">
+        <div class="col-md-5">
+            <div class="exercise-image large" style="background-image:url('@(Model.ImageUrl ?? "/css/exercise-placeholder.svg")')"></div>
+        </div>
+        <div class="col-md-7">
+            <p class="eyebrow">@Model.MuscleGroupName</p>
+            <h1>@Model.Name</h1>
+            <p class="lead">@Model.Description</p>
+            <div class="d-flex gap-2 flex-wrap">
+                <span class="badge text-bg-success">@Model.Difficulty.GetDisplayName()</span>
+                <span class="badge text-bg-light">@Model.CaloriesPerMinute kcal/мин</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a class="btn btn-outline-secondary mt-3" asp-action="Index">Назад</a>

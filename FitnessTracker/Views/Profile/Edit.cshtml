@@ -1,0 +1,70 @@
+@model ProfileEditViewModel
+@{
+    ViewData["Title"] = "Профил";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Лични данни</p>
+        <h1>Профил</h1>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <form asp-action="Edit" method="post" class="content-card">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="LastName" class="form-label"></label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="DateOfBirth" class="form-label"></label>
+                    <input asp-for="DateOfBirth" class="form-control" />
+                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Gender" class="form-label"></label>
+                    <select asp-for="Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="form-select"></select>
+                    <span asp-validation-for="Gender" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Height" class="form-label"></label>
+                    <input asp-for="Height" class="form-control" />
+                    <span asp-validation-for="Height" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Weight" class="form-label"></label>
+                    <input asp-for="Weight" class="form-control" />
+                    <span asp-validation-for="Weight" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Goal" class="form-label"></label>
+                    <select asp-for="Goal" asp-items="Html.GetEnumSelectList<FitnessGoal>()" class="form-select"></select>
+                    <span asp-validation-for="Goal" class="text-danger"></span>
+                </div>
+            </div>
+            <button class="btn btn-success mt-4" type="submit">Запази профила</button>
+        </form>
+    </div>
+    <div class="col-lg-4">
+        <div class="content-card">
+            <h2>BMI</h2>
+            <div class="bmi-value">@(Model.Bmi?.ToString("0.0") ?? "-")</div>
+            <p class="text-muted">@Model.BmiCategory</p>
+            <p class="small mb-0">BMI се изчислява автоматично от въведените височина и тегло.</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

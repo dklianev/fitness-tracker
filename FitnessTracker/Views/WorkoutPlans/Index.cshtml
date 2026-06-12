@@ -1,0 +1,38 @@
+@model WorkoutPlansIndexViewModel
+@{
+    ViewData["Title"] = "Тренировъчни планове";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Планиране</p>
+        <h1>Тренировъчни планове</h1>
+    </div>
+    <a class="btn btn-success" asp-action="Create">Нов план</a>
+</div>
+
+<div class="row g-4">
+@foreach (var plan in Model.Plans)
+{
+    <div class="col-md-6 col-xl-4">
+        <div class="content-card h-100">
+            <p class="eyebrow">@plan.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</p>
+            <h2>@plan.Name</h2>
+            <p class="text-muted">@plan.Description</p>
+            <p>@plan.ExerciseCount упражнения</p>
+            <div class="table-actions">
+                <a asp-action="Details" asp-route-id="@plan.Id">Детайли</a>
+                <a asp-action="Edit" asp-route-id="@plan.Id">Редакция</a>
+                <a asp-action="Delete" asp-route-id="@plan.Id">Изтриване</a>
+            </div>
+        </div>
+    </div>
+}
+</div>
+
+@if (Model.Plans.Count == 0)
+{
+    <div class="content-card">
+        <p class="text-muted mb-0">Все още няма създадени планове.</p>
+    </div>
+}

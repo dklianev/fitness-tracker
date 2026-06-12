@@ -1,0 +1,50 @@
+@model MealFormViewModel
+
+<form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" asp-route-id="@(Model.Id == 0 ? null : Model.Id)" method="post" class="content-card">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label asp-for="Date" class="form-label"></label>
+            <input asp-for="Date" class="form-control" />
+            <span asp-validation-for="Date" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="MealType" class="form-label"></label>
+            <select asp-for="MealType" asp-items="Html.GetEnumSelectList<MealType>()" class="form-select"></select>
+            <span asp-validation-for="MealType" class="text-danger"></span>
+        </div>
+        <div class="col-md-8">
+            <label asp-for="FoodName" class="form-label"></label>
+            <input asp-for="FoodName" class="form-control" />
+            <span asp-validation-for="FoodName" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Calories" class="form-label"></label>
+            <input asp-for="Calories" class="form-control" />
+            <span asp-validation-for="Calories" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Protein" class="form-label"></label>
+            <input asp-for="Protein" class="form-control" />
+            <span asp-validation-for="Protein" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Carbs" class="form-label"></label>
+            <input asp-for="Carbs" class="form-control" />
+            <span asp-validation-for="Carbs" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Fat" class="form-label"></label>
+            <input asp-for="Fat" class="form-control" />
+            <span asp-validation-for="Fat" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+        <button class="btn btn-success" type="submit">Запази</button>
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-date="@Model.Date.ToString("yyyy-MM-dd")">Отказ</a>
+    </div>
+</form>

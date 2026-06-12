@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Начало";
+}
+
+<section class="hero-section">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+            <p class="eyebrow">ASP.NET Core MVC Fitness Tracker</p>
+            <h1>Следи тренировки, хранене, тегло и цели на едно място.</h1>
+            <p class="lead">
+                Fitness Tracker е уеб приложение за личен фитнес дневник с профил, упражнения, тренировъчни планове,
+                хранителен дневник и графики за прогрес.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <a class="btn btn-success btn-lg" asp-area="Identity" asp-page="/Account/Register">Започни сега</a>
+                <a class="btn btn-outline-light btn-lg" asp-controller="Exercises" asp-action="Index">Виж упражнения</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="hero-panel">
+                <div class="metric-row">
+                    <span>Тренировки тази седмица</span>
+                    <strong>5</strong>
+                </div>
+                <div class="metric-row">
+                    <span>Изгорени калории</span>
+                    <strong>2 840</strong>
+                </div>
+                <div class="metric-row">
+                    <span>Тегло</span>
+                    <strong>81.8 кг</strong>
+                </div>
+                <div class="mini-bars" aria-hidden="true">
+                    <span style="height: 58%"></span>
+                    <span style="height: 76%"></span>
+                    <span style="height: 44%"></span>
+                    <span style="height: 88%"></span>
+                    <span style="height: 63%"></span>
+                    <span style="height: 91%"></span>
+                    <span style="height: 70%"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h2>Тренировки</h2>
+                <p>Създаване на тренировки с упражнения, серии, повторения, тежест и автоматично изчислени калории.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h2>Хранене</h2>
+                <p>Логване на хранения по тип, калории и макронутриенти с дневен сбор.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h2>Прогрес</h2>
+                <p>Dashboard с графики за изгорени калории и тенденция на теглото чрез Chart.js.</p>
+            </div>
+        </div>
+    </div>
+</section>

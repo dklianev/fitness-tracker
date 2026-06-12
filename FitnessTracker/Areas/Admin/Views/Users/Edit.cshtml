@@ -1,0 +1,31 @@
+@model AdminUserEditViewModel
+@{
+    ViewData["Title"] = "Управление на потребител";
+}
+
+<div class="page-heading">
+    <div><p class="eyebrow">Админ</p><h1>Управление на потребител</h1></div>
+</div>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="content-card narrow-form">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Име:</strong> @(string.IsNullOrWhiteSpace(Model.Name) ? "-" : Model.Name)</p>
+    <div class="mb-3">
+        <label asp-for="Role" class="form-label"></label>
+        <select asp-for="Role" asp-items="Model.Roles" class="form-select"></select>
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="IsActive" class="form-check-input" />
+        <label asp-for="IsActive" class="form-check-label"></label>
+    </div>
+    <button class="btn btn-success" type="submit">Запази</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Отказ</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

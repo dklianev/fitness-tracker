@@ -1,0 +1,54 @@
+@model GoalsIndexViewModel
+@{
+    ViewData["Title"] = "Цели";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Фокус</p>
+        <h1>Цели</h1>
+    </div>
+    <a class="btn btn-success" asp-action="Create">Нова цел</a>
+</div>
+
+<div class="row g-4">
+@foreach (var goal in Model.Goals)
+{
+    var progressPercent = Math.Clamp(goal.ProgressPercent, 0, 100);
+    var progressLabel = progressPercent.ToString("0");
+
+    <div class="col-md-6 col-xl-4">
+        <div class="content-card h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <h2>@goal.GoalType.GetDisplayName()</h2>
+                @if (goal.IsAchieved)
+                {
+                    <span class="badge text-bg-success">Постигната</span>
+                }
+            </div>
+            <p class="text-muted">Целева стойност: @goal.TargetValue.ToString("0.##")</p>
+            <div class="progress mb-3" role="progressbar" aria-label="Прогрес" aria-valuenow="@progressLabel" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-success" style="width: @progressPercent%; min-width: 2.5rem;">@progressLabel%</div>
+            </div>
+            <p class="small text-muted mb-3">
+                @goal.StartDate.ToString("dd.MM.yyyy")
+                @if (goal.TargetDate.HasValue)
+                {
+                    <span> - @goal.TargetDate.Value.ToString("dd.MM.yyyy")</span>
+                }
+            </p>
+            <div class="table-actions">
+                <a asp-action="Edit" asp-route-id="@goal.Id">Редакция</a>
+                <a asp-action="Delete" asp-route-id="@goal.Id">Изтриване</a>
+            </div>
+        </div>
+    </div>
+}
+</div>
+
+@if (Model.Goals.Count == 0)
+{
+    <div class="content-card">
+        <p class="text-muted mb-0">Все още няма зададени цели.</p>
+    </div>
+}

@@ -1,0 +1,23 @@
+@model AdminStatsViewModel
+@{
+    ViewData["Title"] = "Админ статистики";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Администрация</p>
+        <h1>Статистики</h1>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3"><div class="stat-card"><span>Потребители</span><strong>@Model.TotalUsers</strong></div></div>
+    <div class="col-md-3"><div class="stat-card"><span>Тренировки</span><strong>@Model.TotalWorkouts</strong></div></div>
+    <div class="col-md-3"><div class="stat-card"><span>Упражнения</span><strong>@Model.TotalExercises</strong></div></div>
+    <div class="col-md-3"><div class="stat-card"><span>Хранения</span><strong>@Model.TotalMeals</strong></div></div>
+</div>
+
+<div class="content-card mt-4">
+    <h2>Най-популярно упражнение</h2>
+    <p class="lead mb-0">@Model.MostPopularExercise</p>
+</div>

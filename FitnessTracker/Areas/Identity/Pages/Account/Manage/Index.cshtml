@@ -1,0 +1,31 @@
+@page
+@model FitnessTracker.Areas.Identity.Pages.Account.Manage.IndexModel
+@{
+    ViewData["Title"] = "Управление на акаунта";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Identity Manage</p>
+        <h1>Управление на акаунта</h1>
+        <p class="text-muted">Основна информация за профила и бърз достъп до фитнес данните.</p>
+    </div>
+</div>
+
+<div class="content-card narrow-form">
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Email</dt>
+        <dd class="col-sm-8">@Model.Email</dd>
+
+        <dt class="col-sm-4">Име</dt>
+        <dd class="col-sm-8">@Model.FullName</dd>
+
+        <dt class="col-sm-4">Регистриран</dt>
+        <dd class="col-sm-8">@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
+    </dl>
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-success" asp-area="" asp-controller="Profile" asp-action="Edit">Редактирай фитнес профил</a>
+        <a class="btn btn-outline-secondary" asp-area="" asp-controller="Dashboard" asp-action="Index">Към Dashboard</a>
+    </div>
+</div>

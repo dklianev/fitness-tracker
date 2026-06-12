@@ -1,0 +1,62 @@
+@model WeightIndexViewModel
+@{
+    ViewData["Title"] = "Тегло";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Прогрес</p>
+        <h1>Тегло</h1>
+    </div>
+    <a class="btn btn-success" asp-action="Create">Нов запис</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="content-card">
+            <h2>Тенденция</h2>
+            <canvas id="weightOnlyChart" height="190"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="content-card">
+            @if (Model.Entries.Count == 0)
+            {
+                <p class="text-muted mb-0">Все още няма записи за тегло.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Тегло</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var entry in Model.Entries)
+                        {
+                            <tr>
+                                <td>@entry.Date.ToString("dd.MM.yyyy")</td>
+                                <td>@entry.Weight.ToString("0.0") кг</td>
+                                <td class="text-end table-actions">
+                                    <a asp-action="Edit" asp-route-id="@entry.Id">Редакция</a>
+                                    <a asp-action="Delete" asp-route-id="@entry.Id">Изтриване</a>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.FitnessCharts.loadWeightChart('@Url.Action("Chart", "Weight")');
+    </script>
+}

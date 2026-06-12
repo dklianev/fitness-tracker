@@ -1,0 +1,14 @@
+@model MealListItemViewModel
+@{
+    ViewData["Title"] = "Изтриване на хранене";
+}
+
+<div class="content-card">
+    <h1>Изтриване на хранене</h1>
+    <p>Сигурни ли сте, че искате да изтриете <strong>@Model.FoodName</strong>?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <button class="btn btn-danger" type="submit">Изтрий</button>
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-date="@Model.Date.ToString("yyyy-MM-dd")">Отказ</a>
+    </form>
+</div>

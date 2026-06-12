@@ -1,0 +1,14 @@
+@model WeightListItemViewModel
+@{
+    ViewData["Title"] = "Изтриване на тегло";
+}
+
+<div class="content-card">
+    <h1>Изтриване на запис</h1>
+    <p>Сигурни ли сте, че искате да изтриете теглото от <strong>@Model.Date.ToString("dd.MM.yyyy")</strong>?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <button class="btn btn-danger" type="submit">Изтрий</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Отказ</a>
+    </form>
+</div>

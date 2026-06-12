@@ -1,0 +1,38 @@
+@model WorkoutPlanDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="content-card">
+    <p class="eyebrow">Тренировъчен план</p>
+    <h1>@Model.Name</h1>
+    <p class="text-muted">@Model.Description</p>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Ден</th>
+                    <th>Упражнение</th>
+                    <th>Серии</th>
+                    <th>Повторения</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var exercise in Model.Exercises)
+            {
+                <tr>
+                    <td>@exercise.DayOfWeek.GetDisplayName()</td>
+                    <td>@exercise.ExerciseName</td>
+                    <td>@exercise.Sets</td>
+                    <td>@exercise.Reps</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="mt-3 d-flex gap-2">
+    <a class="btn btn-success" asp-action="Edit" asp-route-id="@Model.Id">Редакция</a>
+    <a class="btn btn-outline-secondary" asp-action="Index">Назад</a>
+</div>

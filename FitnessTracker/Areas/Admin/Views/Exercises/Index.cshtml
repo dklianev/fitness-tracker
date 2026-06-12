@@ -1,0 +1,34 @@
+@model IReadOnlyList<ExerciseListItemViewModel>
+@{
+    ViewData["Title"] = "Админ упражнения";
+}
+
+<div class="page-heading">
+    <div><p class="eyebrow">Админ</p><h1>Упражнения</h1></div>
+    <a class="btn btn-success" asp-action="Create">Ново упражнение</a>
+</div>
+
+<div class="content-card">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Име</th><th>Група</th><th>Трудност</th><th>Кал/мин</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var exercise in Model)
+            {
+                <tr>
+                    <td>@exercise.Name</td>
+                    <td>@exercise.MuscleGroupName</td>
+                    <td>@exercise.Difficulty.GetDisplayName()</td>
+                    <td>@exercise.CaloriesPerMinute</td>
+                    <td class="text-end table-actions">
+                        <a asp-action="Edit" asp-route-id="@exercise.Id">Редакция</a>
+                        <a asp-action="Delete" asp-route-id="@exercise.Id">Изтриване</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

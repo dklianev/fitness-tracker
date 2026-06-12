@@ -1,0 +1,11 @@
+@model MealFormViewModel
+@{
+    ViewData["Title"] = "Ново хранене";
+}
+
+<div class="page-heading"><h1>Ново хранене</h1></div>
+<partial name="_MealForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

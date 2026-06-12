@@ -1,0 +1,35 @@
+@model IReadOnlyList<AdminUserListItemViewModel>
+@{
+    ViewData["Title"] = "Потребители";
+}
+
+<div class="page-heading">
+    <div><p class="eyebrow">Админ</p><h1>Потребители</h1></div>
+</div>
+
+<div class="content-card">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Email</th><th>Име</th><th>Роли</th><th>Статус</th><th>Създаден</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Email</td>
+                    <td>@user.Name</td>
+                    <td>@user.Roles</td>
+                    <td>
+                        <span class="badge @(user.IsActive ? "text-bg-success" : "text-bg-secondary")">
+                            @(user.IsActive ? "Активен" : "Деактивиран")
+                        </span>
+                    </td>
+                    <td>@user.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                    <td class="text-end"><a asp-action="Edit" asp-route-id="@user.Id">Управление</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

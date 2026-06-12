@@ -1,0 +1,67 @@
+@model MealsIndexViewModel
+@{
+    ViewData["Title"] = "Хранене";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Дневник</p>
+        <h1>Хранене</h1>
+    </div>
+    <a class="btn btn-success" asp-action="Create" asp-route-date="@Model.Date.ToString("yyyy-MM-dd")">Добави хранене</a>
+</div>
+
+<form method="get" class="filter-bar">
+    <div>
+        <label class="form-label">Дата</label>
+        <input type="date" class="form-control" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="align-self-end">
+        <button class="btn btn-outline-secondary" type="submit">Покажи</button>
+    </div>
+</form>
+
+<div class="row g-4 my-2">
+    <div class="col-md-3"><div class="stat-card"><span>Калории</span><strong>@Model.TotalCalories</strong></div></div>
+    <div class="col-md-3"><div class="stat-card"><span>Протеин</span><strong>@Model.TotalProtein.ToString("0.#") г</strong></div></div>
+    <div class="col-md-3"><div class="stat-card"><span>Въглехидрати</span><strong>@Model.TotalCarbs.ToString("0.#") г</strong></div></div>
+    <div class="col-md-3"><div class="stat-card"><span>Мазнини</span><strong>@Model.TotalFat.ToString("0.#") г</strong></div></div>
+</div>
+
+<div class="content-card">
+    @if (Model.Meals.Count == 0)
+    {
+        <p class="text-muted mb-0">Няма хранения за избраната дата.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Тип</th>
+                        <th>Храна</th>
+                        <th>Калории</th>
+                        <th>Макроси</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var meal in Model.Meals)
+                {
+                    <tr>
+                        <td>@meal.MealType.GetDisplayName()</td>
+                        <td>@meal.FoodName</td>
+                        <td>@meal.Calories</td>
+                        <td>P @meal.Protein.ToString("0.#") / C @meal.Carbs.ToString("0.#") / F @meal.Fat.ToString("0.#")</td>
+                        <td class="text-end table-actions">
+                            <a asp-action="Edit" asp-route-id="@meal.Id">Редакция</a>
+                            <a asp-action="Delete" asp-route-id="@meal.Id">Изтриване</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

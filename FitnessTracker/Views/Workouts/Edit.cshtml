@@ -1,0 +1,17 @@
+@model WorkoutFormViewModel
+@{
+    ViewData["Title"] = "Редакция на тренировка";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Тренировки</p>
+        <h1>Редакция на тренировка</h1>
+    </div>
+</div>
+
+<partial name="_WorkoutForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,73 @@
+@model WorkoutFormViewModel
+
+<form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" asp-route-id="@(Model.Id == 0 ? null : Model.Id)" method="post" class="content-card">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label asp-for="Date" class="form-label"></label>
+            <input asp-for="Date" class="form-control" />
+            <span asp-validation-for="Date" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="DurationMinutes" class="form-label"></label>
+            <input asp-for="DurationMinutes" class="form-control" />
+            <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Notes" class="form-label"></label>
+            <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Notes" class="text-danger"></span>
+        </div>
+    </div>
+
+    <hr />
+    <h2>Упражнения</h2>
+    <div class="table-responsive">
+        <table class="table align-middle compact-form-table">
+            <thead>
+                <tr>
+                    <th>Упражнение</th>
+                    <th>Серии</th>
+                    <th>Повторения</th>
+                    <th>Тежест</th>
+                    <th>Минути</th>
+                </tr>
+            </thead>
+            <tbody>
+            @for (var i = 0; i < Model.Exercises.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <select asp-for="Exercises[i].ExerciseId" asp-items="Model.ExerciseOptions" class="form-select"></select>
+                        <span asp-validation-for="Exercises[i].ExerciseId" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="Exercises[i].Sets" class="form-control" />
+                        <span asp-validation-for="Exercises[i].Sets" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="Exercises[i].Reps" class="form-control" />
+                        <span asp-validation-for="Exercises[i].Reps" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="Exercises[i].Weight" class="form-control" />
+                        <span asp-validation-for="Exercises[i].Weight" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="Exercises[i].DurationMinutes" class="form-control" />
+                        <span asp-validation-for="Exercises[i].DurationMinutes" class="text-danger"></span>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">Запази</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Отказ</a>
+    </div>
+</form>

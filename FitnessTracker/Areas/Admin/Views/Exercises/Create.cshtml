@@ -1,0 +1,11 @@
+@model AdminExerciseFormViewModel
+@{
+    ViewData["Title"] = "Ново упражнение";
+}
+
+<div class="page-heading"><h1>Ново упражнение</h1></div>
+<partial name="_ExerciseForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

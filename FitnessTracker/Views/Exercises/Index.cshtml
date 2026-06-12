@@ -1,0 +1,61 @@
+@model ExercisesIndexViewModel
+@{
+    ViewData["Title"] = "Упражнения";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Библиотека</p>
+        <h1>Упражнения</h1>
+    </div>
+</div>
+
+<form method="get" class="filter-bar">
+    <div>
+        <label class="form-label">Търсене</label>
+        <input class="form-control" name="search" value="@Model.Search" placeholder="Име или описание" />
+    </div>
+    <div>
+        <label class="form-label">Мускулна група</label>
+        <select class="form-select" asp-for="MuscleGroupId" asp-items="Model.MuscleGroups"></select>
+    </div>
+    <div>
+        <label class="form-label">Трудност</label>
+        <select class="form-select" asp-for="Difficulty" asp-items="Html.GetEnumSelectList<Difficulty>()">
+            <option value="">Всички нива</option>
+        </select>
+    </div>
+    <div class="align-self-end">
+        <button class="btn btn-success" type="submit">Филтрирай</button>
+    </div>
+</form>
+
+<div class="row g-4 mt-1">
+@foreach (var exercise in Model.Exercises)
+{
+    <div class="col-md-6 col-xl-4">
+        <div class="exercise-card">
+            <div class="exercise-image" style="background-image:url('@(exercise.ImageUrl ?? "/css/exercise-placeholder.svg")')"></div>
+            <div class="p-3">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <h2>@exercise.Name</h2>
+                    <span class="badge text-bg-success">@exercise.Difficulty.GetDisplayName()</span>
+                </div>
+                <p class="text-muted">@exercise.MuscleGroupName</p>
+                <p>@exercise.Description</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted">@exercise.CaloriesPerMinute kcal/мин</span>
+                    <a asp-action="Details" asp-route-id="@exercise.Id">Детайли</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+</div>
+
+@if (Model.Exercises.Count == 0)
+{
+    <div class="content-card mt-4">
+        <p class="text-muted mb-0">Няма упражнения по избраните критерии.</p>
+    </div>
+}

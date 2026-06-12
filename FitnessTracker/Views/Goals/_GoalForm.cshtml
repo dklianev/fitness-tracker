@@ -1,0 +1,33 @@
+@model GoalFormViewModel
+
+<form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" asp-route-id="@(Model.Id == 0 ? null : Model.Id)" method="post" class="content-card narrow-form">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="GoalType" class="form-label"></label>
+        <select asp-for="GoalType" asp-items="Html.GetEnumSelectList<GoalType>()" class="form-select"></select>
+        <span asp-validation-for="GoalType" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TargetValue" class="form-label"></label>
+        <input asp-for="TargetValue" class="form-control" />
+        <span asp-validation-for="TargetValue" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="StartDate" class="form-label"></label>
+        <input asp-for="StartDate" class="form-control" />
+        <span asp-validation-for="StartDate" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TargetDate" class="form-label"></label>
+        <input asp-for="TargetDate" class="form-control" />
+        <span asp-validation-for="TargetDate" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="IsAchieved" class="form-check-input" />
+        <label asp-for="IsAchieved" class="form-check-label"></label>
+    </div>
+    <button class="btn btn-success" type="submit">Запази</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Отказ</a>
+</form>
